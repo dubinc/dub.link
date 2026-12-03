@@ -26,7 +26,6 @@ import { isCaseSensitiveDomain } from "../api/links/case-sensitivity";
 import { recordClickCache } from "../api/links/record-click-cache";
 import { getLinkViaEdge } from "../planetscale";
 import { cacheDeepLinkClickData } from "./utils/cache-deeplink-click-data";
-import { crawlBitly } from "./utils/crawl-bitly";
 import { createResponseWithCookies } from "./utils/create-response-with-cookies";
 import { detectBot } from "./utils/detect-bot";
 import { getFinalUrl } from "./utils/get-final-url";
@@ -102,10 +101,6 @@ export async function LinkMiddleware(req: NextRequest, ev: NextFetchEvent) {
     });
 
     if (!linkData) {
-      if (domain === "buff.ly") {
-        return await crawlBitly(req, ev);
-      }
-
       return NextResponse.rewrite(new URL(`/${domain}/notfound`, req.url), {
         headers: {
           ...DUB_HEADERS,
